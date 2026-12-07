@@ -32,9 +32,7 @@ class CustomerController extends Controller
 
     public function store(StoreCustomerRequest $request)
     {
-        $this->customerService->create(
-            $request->validated()
-        );
+        $this->customerService->create(  $request->validated());
 
         return redirect()
             ->route('customers.index')
@@ -51,10 +49,7 @@ class CustomerController extends Controller
         return view('customers.edit', compact('customer'));
     }
 
-    public function update(
-        UpdateCustomerRequest $request,
-        Customer $customer
-    ) {
+    public function update(  UpdateCustomerRequest $request, Customer $customer ) {
         $this->customerService->update(
             $customer,
             $request->validated()

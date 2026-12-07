@@ -9,9 +9,8 @@ use App\Http\Requests\UpdateCategoryRequest;
 
 class CategoryController extends Controller
 {
-    public function __construct(
-        protected CategoryService $categoryService
-    ) {}
+    public function __construct(protected CategoryService $categoryService)
+     {}
 
     public function index()
     {

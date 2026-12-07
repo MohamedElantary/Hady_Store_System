@@ -17,7 +17,10 @@ class UpdateSaleRequest extends FormRequest
         return [
 
 
-
+    'customer_id' => [
+            'nullable',
+            'exists:customers,id',
+        ],
 
 
             'sale_date' => [

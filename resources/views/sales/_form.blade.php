@@ -102,6 +102,14 @@
 
                 </option>
 
+                <option
+                    value="online_card"
+                    @selected(old('payment_method', $sale->payment_method ?? '') == 'online_card')>
+
+                    Online Card
+
+                </option>
+
             </select>
 
             @error('payment_method')

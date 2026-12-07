@@ -15,36 +15,77 @@ class StoreProductRequest extends FormRequest
     {
         return [
 
-            'category_id' => ['required', 'exists:categories,id'],
+            'category_id' => [
+                'required',
+                'exists:categories,id'
+            ],
 
-            'brand_id' => ['required', 'exists:brands,id'],
+            'brand_id' => [
+                'required',
+                'exists:brands,id'
+            ],
 
-            'unit_id' => ['required', 'exists:units,id'],
+            'unit_id' => [
+                'required',
+                'exists:units,id'
+            ],
 
-            'name' => ['required', 'string', 'max:255', 'unique:products,name'],
+            'name' => [
+                'required',
+                'string',
+                'max:255',
+                'unique:products,name'
+            ],
 
-'barcode' => [
-    'nullable',
-    'string',
-    'max:255',
-    'unique:products,barcode',
-],
+            'barcode' => [
+                'nullable',
+                'string',
+                'max:255',
+                'unique:products,barcode',
+            ],
 
-            'purchase_price' => ['required', 'numeric', 'min:0'],
+            'purchase_price' => [
+                'required',
+                'numeric',
+                'min:0'
+            ],
 
-            'sale_price' => ['required', 'numeric', 'gte:purchase_price'],
+            'sale_price' => [
+                'required',
+                'numeric',
+                'gte:purchase_price'
+            ],
 
-            'minimum_sale_price' => ['required', 'numeric', 'gte:purchase_price', 'lte:sale_price'],
+            'minimum_sale_price' => [
+                'required',
+                'numeric',
+                'gte:purchase_price',
+                'lte:sale_price'
+            ],
 
-            'quantity' => ['required', 'integer', 'min:0'],
+            'quantity' => [
+                'required',
+                'integer',
+                'min:0'
+            ],
 
-            'reorder_level' => ['required', 'integer', 'min:0'],
+            'reorder_level' => [
+                'required',
+                'integer',
+                'min:0'
+            ],
 
-            'description' => ['nullable', 'string'],
+            'description' => [
+                'nullable',
+                'string'
+            ],
 
-            'is_active' => ['required', 'boolean'],
+            'is_active' => [
+                'required',
+                'boolean'
+            ],
 
-                'image' => [
+            'image' => [
                 'nullable',
                 'image',
                 'mimes:jpg,jpeg,png,webp',

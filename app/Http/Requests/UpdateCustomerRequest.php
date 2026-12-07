@@ -26,16 +26,14 @@ class UpdateCustomerRequest extends FormRequest
                 'string',
                 'regex:/^01[0125][0-9]{8}$/',
                 'max:20',
-                Rule::unique('customers')
-                    ->ignore($this->customer),
+                Rule::unique('customers') ->ignore($this->customer),
             ],
 
             'email' => [
                 'nullable',
                 'email',
                 'max:255',
-                Rule::unique('customers')
-                    ->ignore($this->customer),
+                Rule::unique('customers')->ignore($this->customer),
             ],
 
             'address' => [

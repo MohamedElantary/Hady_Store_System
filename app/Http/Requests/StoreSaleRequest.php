@@ -15,6 +15,11 @@ class StoreSaleRequest extends FormRequest
     {
         return [
 
+                'customer_id' => [
+            'nullable',
+            'exists:customers,id',
+        ],
+
 
 
 
@@ -54,10 +59,10 @@ class StoreSaleRequest extends FormRequest
                 'min:0',
             ],
 
-            'payment_method' => [
-                'required',
-                'in:cash,vodafone_cash',
-            ],
+'payment_method' => [
+    'required',
+    'in:cash,vodafone_cash,online_card',
+],
 
             'notes' => [
                 'nullable',

@@ -16,6 +16,11 @@ class CategoryFactory extends Factory
 
             'slug' => Str::slug($name),
 
+//lowercaseبتحول الحروف لـ .
+// - المسافات بتتحول لـ .
+// $name = "Floor Cleaners"
+// floor-cleaners
+
             'description' => fake()->sentence(),
 
             'is_active' => true,

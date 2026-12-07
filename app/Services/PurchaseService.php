@@ -85,7 +85,7 @@ class PurchaseService
                 $product->increment('quantity', $item['quantity']);
 
                 $product->update([
-                    'purchase_price' => $item['purchase_price'],
+                'purchase_price' => $item['purchase_price'],
                 ]);
             }
 

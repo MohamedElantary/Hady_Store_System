@@ -21,6 +21,8 @@ class Sale extends Model
         'due',
         'payment_method',
         'notes',
+        'payment_status',
+        'transaction_id',
     ];
 
     protected $casts = [

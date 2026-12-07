@@ -1,6 +1,5 @@
 <?php
 
-
 use App\Http\Controllers\BackupController;
 use App\Http\Controllers\BrandController;
 use App\Http\Controllers\CategoryController;
@@ -15,23 +14,48 @@ use App\Http\Controllers\SaleController;
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\SupplierPaymentController;
 use App\Http\Controllers\UnitController;
+use App\Http\Controllers\PaymentController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Session;
 
+
+/*
+|--------------------------------------------------------------------------
+| Public Routes
+|--------------------------------------------------------------------------
+*/
 
 Route::get('/', function () {
     return view('welcome');
 });
 
 
+/*
+|--------------------------------------------------------------------------
+| Dashboard
+|--------------------------------------------------------------------------
+*/
+
 Route::get('/dashboard', [DashboardController::class, 'index'])
     ->middleware(['auth', 'verified'])
     ->name('dashboard');
 
 
+/*
+|--------------------------------------------------------------------------
+| Authenticated Routes
+|--------------------------------------------------------------------------
+*/
+
 Route::middleware('auth')->group(function () {
 
+
+    /*
+    |--------------------------------------------------------------------------
+    | Profile
+    |--------------------------------------------------------------------------
+    */
 
     Route::get('/profile', [ProfileController::class, 'edit'])
         ->name('profile.edit');
@@ -43,64 +67,164 @@ Route::middleware('auth')->group(function () {
         ->name('profile.destroy');
 
 
-    // Category
+    /*
+    |--------------------------------------------------------------------------
+    | Category
+    |--------------------------------------------------------------------------
+    */
+
     Route::resource('categories', CategoryController::class);
 
 
-    // Brand
+    /*
+    |--------------------------------------------------------------------------
+    | Brand
+    |--------------------------------------------------------------------------
+    */
+
     Route::resource('brands', BrandController::class);
 
 
-    // Unit
+    /*
+    |--------------------------------------------------------------------------
+    | Unit
+    |--------------------------------------------------------------------------
+    */
+
     Route::resource('units', UnitController::class);
 
 
-    // Product
+    /*
+    |--------------------------------------------------------------------------
+    | Product
+    |--------------------------------------------------------------------------
+    */
+
     Route::resource('products', ProductController::class);
 
 
-    // Supplier
+    /*
+    |--------------------------------------------------------------------------
+    | Supplier
+    |--------------------------------------------------------------------------
+    */
+
     Route::resource('suppliers', SupplierController::class);
 
 
-    // Purchase
+    /*
+    |--------------------------------------------------------------------------
+    | Purchase
+    |--------------------------------------------------------------------------
+    */
+
     Route::resource('purchases', PurchaseController::class);
 
 
-    // Customer
+    /*
+    |--------------------------------------------------------------------------
+    | Customer
+    |--------------------------------------------------------------------------
+    */
+
     Route::resource('customers', CustomerController::class);
 
 
-    // Statement / Customer
+    /*
+    |--------------------------------------------------------------------------
+    | Customer Statement
+    |--------------------------------------------------------------------------
+    */
+
     Route::get(
         '/customers/{customer}/statement',
         [CustomerController::class, 'statement']
     )->name('customers.statement');
 
 
-    // Sales
+    /*
+    |--------------------------------------------------------------------------
+    | Sales
+    |--------------------------------------------------------------------------
+    */
+
     Route::resource('sales', SaleController::class);
 
 
-    // Customer Payments
-    Route::resource('customer-payments', CustomerPaymentController::class)
-        ->except('show');
+    /*
+    |--------------------------------------------------------------------------
+    | Paymob Payment
+    |--------------------------------------------------------------------------
+    */
+
+    // Start Paymob payment
+    Route::get(
+        '/sales/{sale}/pay',
+        [PaymentController::class, 'pay']
+    )->name('sales.pay');
 
 
-    // Supplier Payments
-    Route::resource('supplier-payments', SupplierPaymentController::class)
-        ->except('show');
+    // Return from Paymob
+    Route::get(
+        '/payment/callback',
+        [PaymentController::class, 'callback']
+    )->name('payment.callback');
 
 
-    // Reports
-    Route::get('/reports', [ReportController::class, 'index'])
-        ->name('reports.index');
+    // Payment success page
+    Route::get(
+        '/payment/success',
+        [PaymentController::class, 'success']
+    )->name('payment.success');
 
 
-    // Language
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Customer Payments
+    |--------------------------------------------------------------------------
+    */
+
+    Route::resource(
+        'customer-payments',
+        CustomerPaymentController::class
+    )->except('show');
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Supplier Payments
+    |--------------------------------------------------------------------------
+    */
+
+    Route::resource(
+        'supplier-payments',
+        SupplierPaymentController::class
+    )->except('show');
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Reports
+    |--------------------------------------------------------------------------
+    */
+
+    Route::get(
+        '/reports',
+        [ReportController::class, 'index']
+    )->name('reports.index');
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Language
+    |--------------------------------------------------------------------------
+    */
+
     Route::get('/language/{locale}', function ($locale) {
 
-        if (! in_array($locale, ['en', 'ar'])) {
+        if (!in_array($locale, ['en', 'ar'])) {
             abort(404);
         }
 
@@ -113,41 +237,88 @@ Route::middleware('auth')->group(function () {
     })->name('language.switch');
 
 
-    // Print PDF Sale Show
+    /*
+    |--------------------------------------------------------------------------
+    | Sale PDF
+    |--------------------------------------------------------------------------
+    */
+
     Route::get(
         '/sales/{sale}/pdf',
         [SaleController::class, 'pdf']
     )->name('sales.pdf');
 
 
-// Backup
+    /*
+    |--------------------------------------------------------------------------
+    | Backup
+    |--------------------------------------------------------------------------
+    */
 
-Route::get('/backup', [BackupController::class, 'index'])
-    ->name('backup.index');
+    Route::get(
+        '/backup',
+        [BackupController::class, 'index']
+    )->name('backup.index');
 
-Route::post('/backup/run', [BackupController::class, 'run'])
-    ->name('backup.run');
+    Route::post(
+        '/backup/run',
+        [BackupController::class, 'run']
+    )->name('backup.run');
 
-Route::get('/backup/download/{filename}', [BackupController::class, 'download'])
-    ->name('backup.download');
+    Route::get(
+        '/backup/download/{filename}',
+        [BackupController::class, 'download']
+    )->name('backup.download');
 
-Route::delete('/backup/{filename}', [BackupController::class, 'destroy'])
-    ->name('backup.destroy');
+    Route::delete(
+        '/backup/{filename}',
+        [BackupController::class, 'destroy']
+    )->name('backup.destroy');
 
-Route::post('/backup/restore/{filename}', [BackupController::class, 'restore'])
-    ->name('backup.restore');
+    Route::post(
+        '/backup/restore/{filename}',
+        [BackupController::class, 'restore']
+    )->name('backup.restore');
 
 
+});
 
-        });
 
+/*
+|--------------------------------------------------------------------------
+| Cashier Receipt
+|--------------------------------------------------------------------------
+*/
 
-// Print Cashier Receipt
 Route::get(
     '/sales/{sale}/receipt',
     [SaleController::class, 'receipt']
 )->name('sales.receipt');
 
 
-require __DIR__.'/auth.php';
+/*
+|--------------------------------------------------------------------------
+| Paymob Webhook
+|--------------------------------------------------------------------------
+|
+| مهم:
+| الـ webhook خارج auth لأن Paymob هو اللي هيبعت الـ request.
+|
+*/
 
+Route::post(
+    '/payment/webhook',
+    [PaymentController::class, 'webhook']
+)->name('payment.webhook');
+
+
+
+
+
+/*
+|--------------------------------------------------------------------------
+| Authentication Routes
+|--------------------------------------------------------------------------
+*/
+
+require __DIR__ . '/auth.php';

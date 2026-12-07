@@ -9,9 +9,7 @@ use App\Http\Requests\UpdateBrandRequest;
 
 class BrandController extends Controller
 {
-    public function __construct(
-        protected BrandService $brandService
-    ) {}
+    public function __construct( protected BrandService $brandService) {}
 
     public function index()
     {

@@ -8,9 +8,8 @@ use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 
 class UnitService
 {
-    public function __construct(
-        protected UnitRepositoryInterface $unitRepository
-    ) {}
+    public function __construct(protected UnitRepositoryInterface $unitRepository )
+    {}
 
     public function paginate(): LengthAwarePaginator
     {

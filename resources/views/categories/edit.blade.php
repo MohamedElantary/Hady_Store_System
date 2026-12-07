@@ -1,4 +1,7 @@
 <x-app-layout>
+        <x-slot name="title">
+        Categories
+    </x-slot>
 
 <div class="max-w-4xl mx-auto px-4 py-6">
 

@@ -42,7 +42,7 @@
 
 ## 🏠 Welcome Page
 
-![Welcome](screenshots/Welcome.png)
+![Welcome Page](screenshots/Welcome.png)
 
 ---
 
@@ -137,6 +137,7 @@ The system supports both Arabic and English languages.
 ## Sale Information
 
 ![Sale Information](screenshots/sale_Information.png)
+
 ## Sale Product
 
 ![Sale Product](screenshots/sale_product.png)
@@ -202,7 +203,10 @@ Users can switch between languages directly from the application.
 
 ## 💻 Installation
 
-Clone the repository:
+### 1. Clone the Repository
+
+Clone the repository from GitHub and enter the project directory.
 
 ```bash
-git clone https://github.com/ah3362676-art/Hady_Store_System.git
+git clone <YOUR_REPOSITORY_URL>
+cd Hady_Store_System

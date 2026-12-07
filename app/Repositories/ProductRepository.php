@@ -12,15 +12,11 @@ class ProductRepository implements ProductRepositoryInterface
 {
     public function paginate(int $perPage = 10): LengthAwarePaginator
     {
-        return Product::with([
-            'category',
-            'brand',
-            'unit',
-        ])
+        return Product::with(['category',  'brand',  'unit',])
         ->withMin([
             'purchaseItems as nearest_expire_date' => function ($query) {
                 $query->whereNotNull('expiry_date')
-                      ->whereDate('expiry_date', '>=', Carbon::today());
+                ->whereDate('expiry_date', '>=', Carbon::today());
             }
         ], 'expiry_date')
         ->latest()
@@ -42,12 +38,8 @@ public function expiringSoon(int $days = 30)
 {
     return Product::withMin([
         'purchaseItems as nearest_expire_date' => function ($query) use ($days) {
-
             $query->whereNotNull('expiry_date')
-                ->whereBetween('expiry_date', [
-                    Carbon::today(),
-                    Carbon::today()->addDays($days),
-                ]);
+                ->whereBetween('expiry_date', [ Carbon::today(), Carbon::today()->addDays($days), ]);
 
         }
     ], 'expiry_date')

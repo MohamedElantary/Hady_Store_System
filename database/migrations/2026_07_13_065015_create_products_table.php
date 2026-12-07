@@ -45,6 +45,12 @@ return new class extends Migration
 
             $table->string('image')->nullable();
 
+         //         $table->string('barcode')
+        //         ->nullable()
+        //         ->unique()
+        //         ->after('name');
+        // });
+
             $table->timestamps();
 
             $table->softDeletes();
